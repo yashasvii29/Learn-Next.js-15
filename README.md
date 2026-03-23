@@ -35,6 +35,32 @@ Next.js 15 is a full-stack React framework built on top of React 19. It gives yo
 
 ---
 
+# Topics will be covered in Next Js 
+
+- Intro & demo
+- Installing Next.js project and folder structure
+- page.tsx file
+- Server and client component
+- Nested routes
+- Dynamic routes
+- Layout component
+- Catch all routes and optional catch all route
+- useRouter, usePathname, useSearchParams
+- Not found component
+- Loading component
+- Error boundary and error component
+- Route groups
+- Metadata and generateMetadata
+- Data fetching in server component
+- Data fetching using use hook
+- Caching
+- Data fetching using useEffect
+- Data fetching using swr hook
+- Data fetching using react query
+- Blog project
+- Asset management project
+
+
 ## 1. What is Next.js 15?
 
 Next.js 15 is a full-stack React framework built on top of React 19. It gives you everything you need to build production-ready web applications — server-side rendering, static site generation, API routes, file-based routing, and more — all out of the box.
