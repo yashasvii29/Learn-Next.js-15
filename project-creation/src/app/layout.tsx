@@ -1,6 +1,14 @@
+// It is a root level layout component in nextjs router which will be used to wrap all the pages(child pages) in our application and it will be rendered on every page in our application because it is a root level layout component and it is located at the root level of the app directory.
+//   We can use this layout component to add common elements like header, footer, navigation etc that we want to show on every page in our application. We can also use this layout component to add global styles or fonts that we want to use in our application. Overall, the layout component in next js provides a convenient way to add common elements and styles that we want to show on every page in our application without having to repeat the code in every page component.
+// it persist across our route changes..lets say we are going from one page to another page or we are doing a navigation it will preserve the state
+// It is a server component by default because it is located at the root level of the app directory and it does not have "use client" directive at the top of the file. We can use this layout component to add common elements like header, footer, navigation etc that we want to show on every page in our application. We can also use this layout component to add global styles or fonts that we want to use in our application. Overall, the layout component in next js provides a convenient way to add common elements and styles that we want to show on every page in our application without having to repeat the code in every page component.
+// this layout component has children prop which is used to render the child pages inside this layout component. Whenever we will create a new page inside the app directory then that page will be considered as a child page of this layout component and it will be rendered inside this layout component. This is one of the main advantages of next js over react because it provides a built in layout system that makes it easy to create layouts and render child pages inside those layouts without any extra configuration. Overall, next js provides a powerful and flexible framework for building modern web applications with server side rendering and static site generation capabilities.
+// this childern prop will tell the page content for the current route
+// this children prop will chnage evrytime when we go from one page to another page
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import Link from "next/link";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -23,11 +31,18 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
+   <html
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <header className="p-4 border-b">
+          <nav className="flex gap-4">
+            <Link href={'/'}>Home</Link>
+            <Link href={'/products'}>Products</Link>
+          </nav>
+        </header>
+        {children}</body>
     </html>
   );
 }
